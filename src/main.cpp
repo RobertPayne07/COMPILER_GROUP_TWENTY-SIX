@@ -2,20 +2,25 @@
 #include "Parser.h"
 #include "ASTPrinter.h"
 #include "IRProgram.h"
+#include "CodeGenerator.h"
 #include <iostream>
 #include <iomanip>
 #include <string>
 
-// PS/CSC/23/0302 - Payne Vincent Robert: Main Compiler CLI Driver (Phases 1, 2, and 3)
+// PS/CSC/23/0302 - Payne Vincent Robert: Main Compiler CLI Driver (Phases 1, 2, 3, and 4)
 
 void printUsage(const char* progName) {
     std::cout << "Usage: " << progName << " <source_file> [options]\n";
     std::cout << "Options:\n";
-    std::cout << "  --scan     Run Phase 1 Scanner only (token stream)\n";
-    std::cout << "  --parse    Run Phase 2 Parser (Abstract Syntax Tree)\n";
-    std::cout << "  --check    Run Phase 3 Semantic Analysis (type & scope checks)\n";
-    std::cout << "  --ir       Run Phase 3 IR Generator (Three-Address Code) [default]\n";
-    std::cout << "  --help     Display this help message\n";
+    std::cout << "  --scan       Run Phase 1 Scanner only (token stream)\n";
+    std::cout << "  --parse      Run Phase 2 Parser (Abstract Syntax Tree)\n";
+    std::cout << "  --check      Run Phase 3 Semantic Analysis (type & scope checks)\n";
+    std::cout << "  --ir         Run Phase 3 IR Generator (Three-Address Code)\n";
+    std::cout << "  --asm, -S    Run Phase 4 Code Generator (x86-64 Assembly) [default]\n";
+    std::cout << "  -o <file>    Write generated assembly to <file>\n";
+    std::cout << "  --win64      Target Windows x64 ABI [default]\n";
+    std::cout << "  --sysv       Target Linux/macOS SysV x86-64 ABI\n";
+    std::cout << "  --help, -h   Display this help message\n";
 }
 
 int runScanner(const std::string& filepath) {
@@ -162,23 +167,95 @@ int runIRGenerator(const std::string& filepath) {
     }
 }
 
+int runCodeGenerator(const std::string& filepath, const std::string& outputFile, TargetABI abi) {
+    try {
+        std::cout << "========================================================\n";
+        std::cout << "         PHASE 4: x86-64 ASSEMBLY CODE GENERATION       \n";
+        std::cout << "========================================================\n";
+
+        Parser parser = Parser::fromFile(filepath);
+        auto program = parser.parseProgram();
+
+        if (parser.hasErrors()) {
+            std::cout << "\nSyntax errors detected; aborting code generation:\n";
+            parser.getErrorHandler().printAll(std::cerr);
+            return 1;
+        }
+
+        SemanticAnalyzer analyzer;
+        if (!analyzer.analyze(program.get())) {
+            std::cout << "\nSemantic errors detected; aborting code generation:\n";
+            analyzer.getErrorHandler().printAll(std::cerr);
+            return 1;
+        }
+
+        IRProgram ir = IRGenerator::generate(program.get());
+        CodeGenerator codegen(abi);
+        codegen.generate(ir, program.get());
+
+        if (!outputFile.empty()) {
+            if (!codegen.writeToFile(outputFile)) {
+                std::cerr << "Error: Could not write assembly output to '" << outputFile << "'.\n";
+                return 1;
+            }
+            std::cout << "Target ABI: " << (abi == TargetABI::WIN64 ? "Windows x64" : "SysV x86-64") << "\n";
+            std::cout << "Assembly written to: " << outputFile << "\n";
+        } else {
+            std::cout << "\n" << codegen.getAssembly() << "\n";
+        }
+
+        std::cout << "========================================================\n";
+        std::cout << "Total IR Instructions:       " << ir.getInstructions().size() << "\n";
+        std::cout << "Total Assembly Instructions: " << codegen.getEmitter().getInstructionCount() << "\n";
+        std::cout << "Code generation completed successfully with 0 errors!\n";
+        std::cout << "========================================================\n";
+        return 0;
+
+    } catch (const std::exception& ex) {
+        std::cerr << "Fatal Error: " << ex.what() << "\n";
+        return 1;
+    }
+}
+
 int main(int argc, char* argv[]) {
     if (argc < 2) {
         printUsage(argv[0]);
         return 1;
     }
 
-    std::string arg1 = argv[1];
-    if (arg1 == "--help" || arg1 == "-h") {
-        printUsage(argv[0]);
-        return 0;
+    std::string filepath = "";
+    std::string mode = "--asm";
+    std::string outputFile = "";
+#ifdef _WIN32
+    TargetABI abi = TargetABI::WIN64;
+#else
+    TargetABI abi = TargetABI::SYSV64;
+#endif
+
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if (arg == "--help" || arg == "-h") {
+            printUsage(argv[0]);
+            return 0;
+        } else if (arg == "--scan" || arg == "--parse" || arg == "--check" || arg == "--ir") {
+            mode = arg;
+        } else if (arg == "--asm" || arg == "-S") {
+            mode = "--asm";
+        } else if (arg == "--win64") {
+            abi = TargetABI::WIN64;
+        } else if (arg == "--sysv") {
+            abi = TargetABI::SYSV64;
+        } else if (arg == "-o" && i + 1 < argc) {
+            outputFile = argv[++i];
+        } else if (filepath.empty()) {
+            filepath = arg;
+        }
     }
 
-    std::string filepath = arg1;
-    std::string mode = "--ir";
-
-    if (argc >= 3) {
-        mode = argv[2];
+    if (filepath.empty()) {
+        std::cerr << "Error: No input source file specified.\n";
+        printUsage(argv[0]);
+        return 1;
     }
 
     if (mode == "--scan") {
@@ -187,7 +264,9 @@ int main(int argc, char* argv[]) {
         return runParser(filepath);
     } else if (mode == "--check") {
         return runSemanticCheck(filepath);
-    } else {
+    } else if (mode == "--ir") {
         return runIRGenerator(filepath);
+    } else {
+        return runCodeGenerator(filepath, outputFile, abi);
     }
 }
