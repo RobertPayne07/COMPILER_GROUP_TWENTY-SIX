@@ -1,34 +1,35 @@
-# Compiler Construction Project — Phase 1, Phase 2 & Phase 3
+# Compiler Construction Project — Phases 1, 2, 3 & 4
 
 **Group Name:** COMPILER_GROUP_ONE  
 **Implementation Language:** C++17  
 **Build System:** CMake / Makefile / build.bat  
-**Phase 3 Deadline:** November 22, 2026 (Week 6)  
+**Phase 4 Deadline:** December 6, 2026 (Week 7)  
 
 ---
 
 ## Overview
-This repository contains the full 5-phase compiler implementation for the class mini-language. 
+This repository contains the multi-phase compiler implementation for the class mini-language.
 - **Phase 1 (Completed):** Modular lexical analyzer (scanner) with line/column tracking, comment stripping, and token generation.
 - **Phase 2 (Completed):** Recursive-descent syntax analyzer (parser) with operator precedence climbing, panic-mode syntax recovery, and AST visualizer.
-- **Phase 3 (Active):** Scoped Symbol Table, static type checking, control flow validation, and Three-Address Code (TAC) Intermediate Representation (IR) generation.
+- **Phase 3 (Completed):** Scoped Symbol Table, static type checking, control flow validation, and Three-Address Code (TAC) Intermediate Representation (IR).
+- **Phase 4 (Active):** x86-64 Code Generator translating TAC IR into native assembly with register allocation, 16-byte aligned stack frames, ABI function calls (Win64 & SysV64), and C runtime I/O (`printf`/`scanf`).
 
 ---
 
-## Team Contributions & Commit Ownership (Phase 3: Semantic Analysis / IR)
+## Team Contributions & Commit Ownership (Phase 4: Code Generation)
 
-| Index Number(Github Usernames) | Member Name | Branch | Assigned Component | Key Files |
+| Index Number | Member Name | Branch | Assigned Component | Key Files |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS/CSC/23/0302**(RobertPayne07) | Payne Vincent Robert *(Repo Admin)* | `phase3/0302-cli-build` | CLI Integration & Multi-Target Build | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
-| **PS/CSC/23/0291**(trapforever) | Ernest Amoako Agyemang | `phase3/0291-symbol-table` | Symbol Table & Scoping Architecture | `include/SymbolTable.h`, `src/SymbolTable.cpp` |
-| **PS/CSC/23/0292**(yassinalhassan-pixel) | Yassin Alhassan | `phase3/0292-semantic-errors`| Semantic Diagnostics & Type Rules | `include/SemanticErrorHandler.h`, `src/SemanticErrorHandler.cpp` |
-| **PS/CSC/23/0293**(Cypher563k) | Mohammed Abdul Hamid | `phase3/0293-type-checker` | Expression Type Checking & Validation | `include/TypeCheckerExpr.h`, `src/TypeCheckerExpr.cpp` |
-| **PS/CSC/23/0294**(Jerryadongo) | Jeremiah Adongo Ayinbila | `phase3/0294-stmt-validator` | Statement & Control Flow Semantic Validation | `include/SemanticValidatorStmt.h`, `src/SemanticValidatorStmt.cpp` |
-| **PS/CSC/23/0295**(judahtawiah6-eng) | Judah Fiifi Tawiah | `phase3/0295-ir-model` | Three-Address Code Architecture & Temps | `include/IRInstruction.h`, `src/IRInstruction.cpp` |
-| **PS/CSC/23/0297**(bensonisaac001) | Isaac Seyram Benson | `phase3/0297-ir-expr` | Expression & Assignment IR Lowering | `include/IRGenExpr.h`, `src/IRGenExpr.cpp` |
-| **PS/CSC/23/0299**(kwekuandoh2610-collab) | Kweku Andoh | `phase3/0299-ir-control-flow`| Control Flow, Loops & Jump IR Lowering | `include/IRGenControlFlow.h`, `src/IRGenControlFlow.cpp` |
-| **PS/CSC/23/0301**(Abdul-Mujeeb1852) | Student 0301 | `phase3/0301-ir-coordinator` | IR Program Coordinator & Analyzer Pipeline | `include/IRProgram.h`, `src/IRProgram.cpp` |
-| **PS/CSC/23/0303**(CyberGhost500) | Jonathan Armah Mensah | `phase3/0303-tests-docs` | Phase 3 Test Suite, Samples & Docs | `tests/test_ir.cpp`, `examples/sample3_ir.min`, `examples/sample3_semantic_errors.min` |
+| **PS/CSC/23/0302** | Payne Vincent Robert *(Repo Admin)* | `phase4/0302-cli-build` | CLI Integration (`--asm`, `-o`, ABI flags) & Build Scripts | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
+| **PS/CSC/23/0291** | Ernest Amoako Agyemang | `phase4/0291-asm-emitter` | Target Assembly Emitter & Section Builder | `include/AsmEmitter.h`, `src/AsmEmitter.cpp` |
+| **PS/CSC/23/0292** | Yassin Alhassan | `phase4/0292-reg-allocator` | Register Allocator & Descriptor Table | `include/RegisterAllocator.h`, `src/RegisterAllocator.cpp` |
+| **PS/CSC/23/0293** | Mohammed Abdul Hamid | `phase4/0293-stack-frame` | Stack Frame & Activation Record Manager | `include/StackFrame.h`, `src/StackFrame.cpp` |
+| **PS/CSC/23/0294** | Jeremiah Adongo Ayinbila | `phase4/0294-codegen-arith` | Arithmetic, Unary & Logical Code Generation | `include/CodeGenArith.h`, `src/CodeGenArith.cpp` |
+| **PS/CSC/23/0295** | Judah Fiifi Tawiah | `phase4/0295-codegen-mem` | Memory, Variables & Data Segment Code Generation | `include/CodeGenMemory.h`, `src/CodeGenMemory.cpp` |
+| **PS/CSC/23/0297** | Isaac Seyram Benson | `phase4/0297-codegen-branch` | Branches, Comparisons & Loop Jump Code Generation | `include/CodeGenBranch.h`, `src/CodeGenBranch.cpp` |
+| **PS/CSC/23/0299** | Kweku Andoh | `phase4/0299-codegen-func` | Function Calls, ABI & Runtime I/O Code Generation | `include/CodeGenFunc.h`, `src/CodeGenFunc.cpp` |
+| **PS/CSC/23/0301** | Student 0301 | `phase4/0301-codegen-core` | Main CodeGenerator Coordinator | `include/CodeGenerator.h`, `src/CodeGenerator.cpp` |
+| **PS/CSC/23/0303** | Jonathan Armah Mensah | `phase4/0303-tests-docs` | Phase 4 Test Suite, Samples & Documentation | `tests/test_codegen.cpp`, `examples/sample4_codegen.min`, `README.md` |
 
 ---
 
@@ -40,18 +41,14 @@ build.bat
 ```
 Binaries generated in `bin/`:
 - `bin/compiler.exe` (main compiler executable)
-- `bin/scanner.exe` (Phase 1 scanner)
-- `bin/parser.exe` (Phase 2 parser)
-- `bin/ir.exe` (Phase 3 IR generator)
-- `bin/test_scanner.exe` (Phase 1 test suite)
-- `bin/test_parser.exe` (Phase 2 test suite)
-- `bin/test_ir.exe` (Phase 3 test suite)
+- `bin/scanner.exe`, `bin/parser.exe`, `bin/ir.exe`, `bin/codegen.exe`
+- `bin/test_scanner.exe`, `bin/test_parser.exe`, `bin/test_ir.exe`, `bin/test_codegen.exe`
 
 ### Using Makefile (Linux / macOS / MinGW):
 ```bash
 make
-./bin/compiler examples/sample3_ir.min
-./bin/test_ir
+./bin/compiler examples/sample4_codegen.min -o output.s
+./bin/test_codegen
 ```
 
 ### Using CMake:
@@ -63,86 +60,42 @@ cmake --build .
 
 ---
 
-## Running the Compiler
+## Running the Compiler & Assembling Native Executables
 
-### Run the IR Generator (Phase 3 Default):
-```bash
-bin/compiler.exe examples/sample3_ir.min
+### Generate x86-64 Assembly (Phase 4 Default):
+```cmd
+bin\compiler.exe examples\sample4_codegen.min -o output.s
 ```
 
-### Run Semantic Analysis Check Only:
-```bash
-bin/compiler.exe examples/sample3_ir.min --check
+### Assemble & Execute the Generated Assembly (with GCC / MinGW):
+```cmd
+gcc output.s -o program.exe
+program.exe
+```
+Expected execution output for `sample4_codegen.min`:
+```text
+Factorial(5):
+120
+Sum(1..10):
+55
+Total ((120 + 55) * 2):
+350
 ```
 
-### Run Parser (Phase 2 AST):
-```bash
-bin/compiler.exe examples/sample2_parser.min --parse
-```
-
-### Run Scanner (Phase 1 Tokens):
-```bash
-bin/compiler.exe examples/sample1.min --scan
+### Other Compiler Pipeline Modes:
+```cmd
+bin\compiler.exe examples\sample1.min --scan
+bin\compiler.exe examples\sample2_parser.min --parse
+bin\compiler.exe examples\sample3_ir.min --check
+bin\compiler.exe examples\sample3_ir.min --ir
+bin\compiler.exe examples\sample4_codegen.min --asm --win64
+bin\compiler.exe examples\sample4_codegen.min --asm --sysv
 ```
 
 ### Run All Test Suites:
-```bash
-bin/test_scanner.exe
-bin/test_parser.exe
-bin/test_ir.exe
-```
-
----
-
-## Sample Three-Address Code (TAC) Output
-```text
-========================================================
-       PHASE 3: THREE-ADDRESS CODE (TAC) GENERATION     
-========================================================
-
---- Generated Three-Address Code ---
-
-  globalMultiplier = 2
-func power:
-  result = 1
-  i = 0
-L0:
-  t0 = i < exp
-  ifFalse t0 goto L2
-  t1 = result * base
-  result = t1
-L1:
-  t2 = i + 1
-  i = t2
-  goto L0
-L2:
-  return result
-end_func power
-
-func compute:
-  ans = 0
-  t3 = x > y
-  ifFalse t3 goto L3
-  param x
-  param 2
-  t4 = call power, 2
-  t5 = t4 + y
-  ans = t5
-  goto L4
-L3:
-  param y
-  param 2
-  t6 = call power, 2
-  t7 = t6 - x
-  ans = t7
-L4:
-  t8 = ans * globalMultiplier
-  ans = t8
-  return ans
-end_func compute
-...
-========================================================
-Total IR Instructions: 47
-IR Generation completed successfully with 0 errors!
-========================================================
+```cmd
+bin\test_scanner.exe
+bin\test_parser.exe
+bin\test_ir.exe
+bin\test_codegen.exe
 ```
