@@ -1,0 +1,36 @@
+// Sample 4: Mini-Language Program for Phase 4 Code Generation
+// Compiles to native x86-64 assembly with recursion, loops, globals, and I/O
+
+int factor = 2;
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+int sumRange(int limit) {
+    int sum = 0;
+    int i = 1;
+
+    while (i <= limit) {
+        sum = sum + i;
+        i = i + 1;
+    }
+
+    return sum;
+}
+
+void main() {
+    int f = factorial(5);
+    int s = sumRange(10);
+    int total = (f + s) * factor;
+
+    print("Factorial(5):");
+    print(f);
+    print("Sum(1..10):");
+    print(s);
+    print("Total ((120 + 55) * 2):");
+    print(total);
+}
