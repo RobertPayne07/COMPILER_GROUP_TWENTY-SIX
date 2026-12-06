@@ -18,18 +18,18 @@ This repository contains the multi-phase compiler implementation for the class m
 
 ## Team Contributions & Commit Ownership (Phase 4: Code Generation)
 
-| Index Number | Member Name | Branch | Assigned Component | Key Files |
+| Index Number(Github Username) | Member Name | Branch | Assigned Component | Key Files |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS/CSC/23/0302** | Payne Vincent Robert *(Repo Admin)* | `phase4/0302-cli-build` | CLI Integration (`--asm`, `-o`, ABI flags) & Build Scripts | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
-| **PS/CSC/23/0291** | Ernest Amoako Agyemang | `phase4/0291-asm-emitter` | Target Assembly Emitter & Section Builder | `include/AsmEmitter.h`, `src/AsmEmitter.cpp` |
-| **PS/CSC/23/0292** | Yassin Alhassan | `phase4/0292-reg-allocator` | Register Allocator & Descriptor Table | `include/RegisterAllocator.h`, `src/RegisterAllocator.cpp` |
-| **PS/CSC/23/0293** | Mohammed Abdul Hamid | `phase4/0293-stack-frame` | Stack Frame & Activation Record Manager | `include/StackFrame.h`, `src/StackFrame.cpp` |
-| **PS/CSC/23/0294** | Jeremiah Adongo Ayinbila | `phase4/0294-codegen-arith` | Arithmetic, Unary & Logical Code Generation | `include/CodeGenArith.h`, `src/CodeGenArith.cpp` |
-| **PS/CSC/23/0295** | Judah Fiifi Tawiah | `phase4/0295-codegen-mem` | Memory, Variables & Data Segment Code Generation | `include/CodeGenMemory.h`, `src/CodeGenMemory.cpp` |
-| **PS/CSC/23/0297** | Isaac Seyram Benson | `phase4/0297-codegen-branch` | Branches, Comparisons & Loop Jump Code Generation | `include/CodeGenBranch.h`, `src/CodeGenBranch.cpp` |
-| **PS/CSC/23/0299** | Kweku Andoh | `phase4/0299-codegen-func` | Function Calls, ABI & Runtime I/O Code Generation | `include/CodeGenFunc.h`, `src/CodeGenFunc.cpp` |
-| **PS/CSC/23/0301** | Student 0301 | `phase4/0301-codegen-core` | Main CodeGenerator Coordinator | `include/CodeGenerator.h`, `src/CodeGenerator.cpp` |
-| **PS/CSC/23/0303** | Jonathan Armah Mensah | `phase4/0303-tests-docs` | Phase 4 Test Suite, Samples & Documentation | `tests/test_codegen.cpp`, `examples/sample4_codegen.min`, `README.md` |
+| **PS/CSC/23/0302(RobertPayne07)** | Payne Vincent Robert *(Repo Admin)* | `phase4/0302-cli-build` | CLI Integration (`--asm`, `-o`, ABI flags) & Build Scripts | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
+| **PS/CSC/23/0291(trapforever)** | Ernest Amoako Agyemang | `phase4/0291-asm-emitter` | Target Assembly Emitter & Section Builder | `include/AsmEmitter.h`, `src/AsmEmitter.cpp` |
+| **PS/CSC/23/0292(yassinalhassan-pixel)** | Yassin Alhassan | `phase4/0292-reg-allocator` | Register Allocator & Descriptor Table | `include/RegisterAllocator.h`, `src/RegisterAllocator.cpp` |
+| **PS/CSC/23/0293(Cypher563k)** | Mohammed Abdul Hamid | `phase4/0293-stack-frame` | Stack Frame & Activation Record Manager | `include/StackFrame.h`, `src/StackFrame.cpp` |
+| **PS/CSC/23/0294(Jerryadongo)** | Jeremiah Adongo Ayinbila | `phase4/0294-codegen-arith` | Arithmetic, Unary & Logical Code Generation | `include/CodeGenArith.h`, `src/CodeGenArith.cpp` |
+| **PS/CSC/23/0295(judahtawiah6-eng)** | Judah Fiifi Tawiah | `phase4/0295-codegen-mem` | Memory, Variables & Data Segment Code Generation | `include/CodeGenMemory.h`, `src/CodeGenMemory.cpp` |
+| **PS/CSC/23/0297(bensonisaac001)** | Isaac Seyram Benson | `phase4/0297-codegen-branch` | Branches, Comparisons & Loop Jump Code Generation | `include/CodeGenBranch.h`, `src/CodeGenBranch.cpp` |
+| **PS/CSC/23/0299(kwekuandoh2610-collab)** | Kweku Andoh | `phase4/0299-codegen-func` | Function Calls, ABI & Runtime I/O Code Generation | `include/CodeGenFunc.h`, `src/CodeGenFunc.cpp` |
+| **PS/CSC/23/0301(Abdul-Mujeeb1852)** | Student 0301 | `phase4/0301-codegen-core` | Main CodeGenerator Coordinator | `include/CodeGenerator.h`, `src/CodeGenerator.cpp` |
+| **PS/CSC/23/0303(CyberGhost500)** | Jonathan Armah Mensah | `phase4/0303-tests-docs` | Phase 4 Test Suite, Samples & Documentation | `tests/test_codegen.cpp`, `examples/sample4_codegen.min`, `README.md` |
 
 ---
 
