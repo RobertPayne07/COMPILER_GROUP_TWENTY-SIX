@@ -1,0 +1,47 @@
+# Phase 5 Final Submission & Demo Evidence Checklist
+
+**Group:** `COMPILER_GROUP_ONE`  
+**Owner:** `PS/CSC/23/0301`  
+
+---
+
+## 1. Generating the Required Terminal Transcript
+
+### On Windows (PowerShell):
+```powershell
+Start-Transcript -Path "docs\demo_transcript.txt"
+.\scripts\run_demo.bat
+Stop-Transcript
+```
+
+### On Windows (Command Prompt):
+```cmd
+scripts\run_demo.bat > docs\demo_transcript.txt 2>&1
+```
+
+### On Linux / macOS:
+```bash
+./scripts/run_demo.sh | tee docs/demo_transcript.txt
+```
+
+---
+
+## 2. Required Submission Assets (Per Syllabus Section 5)
+
+1. **Sample Program in Class Mini-Language:** `examples/demo_final.min`
+2. **Terminal Transcript:** `docs/demo_transcript.txt` (generated via the command above)
+3. **Screenshot:** Capture your terminal showing:
+   - All 5 test suites passing (`[PASS]`)
+   - The `--benchmark` optimization report (showing IR & assembly instruction reductions)
+   - Execution output of `demo_opt.exe`:
+     ```text
+     === COMPILER_GROUP_ONE Final Demo ===
+     Fibonacci(10):
+     55
+     Factorial(6):
+     720
+     Combined Result:
+     1495
+     ```
+4. **Short Recording (30–60 seconds):** Screen record running `scripts\run_demo.bat` from start to finish and showing the generated `demo_opt.s` assembly file.
+5. **Commit Verification:** Check GitHub Insights -> Contributors to confirm all 10 group members have commits across Phases 1–5.
