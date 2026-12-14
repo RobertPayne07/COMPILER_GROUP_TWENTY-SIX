@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(CompilerGroupOne VERSION 4.0.0 LANGUAGES CXX)
+project(CompilerGroupOne VERSION 5.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,7 +55,17 @@ set(CODEGEN_SOURCES
     src/CodeGenerator.cpp
 )
 
-set(ALL_SOURCES ${SCANNER_SOURCES} ${PARSER_SOURCES} ${SEMANTIC_IR_SOURCES} ${CODEGEN_SOURCES})
+# Phase 5 Sources
+set(OPTIMIZER_SOURCES
+    src/ControlFlowGraph.cpp
+    src/ConstantFolder.cpp
+    src/AlgebraicOptimizer.cpp
+    src/DeadCodeEliminator.cpp
+    src/PeepholeOptimizer.cpp
+    src/Optimizer.cpp
+)
+
+set(ALL_SOURCES ${SCANNER_SOURCES} ${PARSER_SOURCES} ${SEMANTIC_IR_SOURCES} ${CODEGEN_SOURCES} ${OPTIMIZER_SOURCES})
 
 # Executables
 add_executable(compiler src/main.cpp ${ALL_SOURCES})
@@ -63,9 +73,11 @@ add_executable(scanner src/main.cpp ${ALL_SOURCES})
 add_executable(parser src/main.cpp ${ALL_SOURCES})
 add_executable(ir src/main.cpp ${ALL_SOURCES})
 add_executable(codegen src/main.cpp ${ALL_SOURCES})
+add_executable(optimizer src/main.cpp ${ALL_SOURCES})
 
 # Test Suites
 add_executable(test_scanner tests/test_scanner.cpp ${SCANNER_SOURCES})
 add_executable(test_parser tests/test_parser.cpp ${SCANNER_SOURCES} ${PARSER_SOURCES})
 add_executable(test_ir tests/test_ir.cpp ${SCANNER_SOURCES} ${PARSER_SOURCES} ${SEMANTIC_IR_SOURCES})
-add_executable(test_codegen tests/test_codegen.cpp ${ALL_SOURCES})
+add_executable(test_codegen tests/test_codegen.cpp ${SCANNER_SOURCES} ${PARSER_SOURCES} ${SEMANTIC_IR_SOURCES} ${CODEGEN_SOURCES})
+add_executable(test_optimizer tests/test_optimizer.cpp ${ALL_SOURCES})
