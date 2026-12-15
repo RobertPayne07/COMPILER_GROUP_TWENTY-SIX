@@ -1,0 +1,38 @@
+// PS/CSC/23/0299 - Kweku Andoh: Final Demo Program for Phase 5 Submission
+// Demonstrates recursion, loops, constant folding, algebraic optimization, and I/O
+
+int fibonacci(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int factorial(int n) {
+    int res = 1;
+    int i = 2;
+
+    while (i <= n) {
+        res = res * i;
+        i = i + 1;
+    }
+
+    return res;
+}
+
+void main() {
+    int base = (10 + 5) * 2 - 20;
+    int unusedComputation = 1234 * 5678 + 90;
+
+    int fibVal = fibonacci(base);
+    int factVal = factorial(6);
+    int adjusted = (fibVal * 1 + 0) + (factVal * 2);
+
+    print("=== COMPILER_GROUP_ONE Final Demo ===");
+    print("Fibonacci(10):");
+    print(fibVal);
+    print("Factorial(6):");
+    print(factVal);
+    print("Combined Result:");
+    print(adjusted);
+}

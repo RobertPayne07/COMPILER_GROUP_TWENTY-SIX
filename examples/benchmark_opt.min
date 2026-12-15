@@ -1,0 +1,30 @@
+// PS/CSC/23/0299 - Kweku Andoh: Optimization Benchmark Program
+// Exercises constant folding, propagation, algebraic identities, strength reduction, and DCE
+
+int computeMetrics(int x) {
+    int c1 = 10 + 20 * 3;
+    int c2 = c1 - 50;
+    int deadVar1 = 42 * 100;
+    int deadVar2 = deadVar1 + 7;
+
+    int doubled = x * 2;
+    int identity1 = doubled + 0;
+    int identity2 = identity1 * 1;
+    int zeroTerm = x * 0;
+    int result = identity2 + c2 + zeroTerm;
+
+    if (1 == 1) {
+        result = result + 5;
+    } else {
+        result = result - 999;
+    }
+
+    return result;
+}
+
+void main() {
+    int input = 25;
+    int out = computeMetrics(input);
+    print("Benchmark Result:");
+    print(out);
+}
