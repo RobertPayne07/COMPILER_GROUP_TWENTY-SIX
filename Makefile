@@ -17,14 +17,17 @@ IR_SRCS      = src/SymbolTable.cpp src/SemanticErrorHandler.cpp src/TypeCheckerE
 CODEGEN_SRCS = src/AsmEmitter.cpp src/RegisterAllocator.cpp src/StackFrame.cpp \
                src/CodeGenMemory.cpp src/CodeGenArith.cpp src/CodeGenBranch.cpp \
                src/CodeGenFunc.cpp src/CodeGenerator.cpp
+OPT_SRCS     = src/ControlFlowGraph.cpp src/ConstantFolder.cpp src/AlgebraicOptimizer.cpp \
+               src/DeadCodeEliminator.cpp src/PeepholeOptimizer.cpp src/Optimizer.cpp
 
 SCANNER_OBJS = $(patsubst $(SRCDIR)/%.cpp, $(BUILDDIR)/%.o, $(SCANNER_SRCS))
 PARSER_OBJS  = $(patsubst $(SRCDIR)/%.cpp, $(BUILDDIR)/%.o, $(PARSER_SRCS))
 IR_OBJS      = $(patsubst $(SRCDIR)/%.cpp, $(BUILDDIR)/%.o, $(IR_SRCS))
 CODEGEN_OBJS = $(patsubst $(SRCDIR)/%.cpp, $(BUILDDIR)/%.o, $(CODEGEN_SRCS))
-ALL_OBJS     = $(SCANNER_OBJS) $(PARSER_OBJS) $(IR_OBJS) $(CODEGEN_OBJS)
+OPT_OBJS     = $(patsubst $(SRCDIR)/%.cpp, $(BUILDDIR)/%.o, $(OPT_SRCS))
+ALL_OBJS     = $(SCANNER_OBJS) $(PARSER_OBJS) $(IR_OBJS) $(CODEGEN_OBJS) $(OPT_OBJS)
 
-all: compiler test_scanner test_parser test_ir test_codegen
+all: compiler test_scanner test_parser test_ir test_codegen test_optimizer
 
 compiler: $(BUILDDIR)/main.o $(ALL_OBJS)
 	@mkdir -p $(BINDIR)
@@ -33,6 +36,7 @@ compiler: $(BUILDDIR)/main.o $(ALL_OBJS)
 	@cp $(BINDIR)/compiler $(BINDIR)/parser 2>/dev/null || true
 	@cp $(BINDIR)/compiler $(BINDIR)/ir 2>/dev/null || true
 	@cp $(BINDIR)/compiler $(BINDIR)/codegen 2>/dev/null || true
+	@cp $(BINDIR)/compiler $(BINDIR)/optimizer 2>/dev/null || true
 
 test_scanner: $(BUILDDIR)/test_scanner.o $(SCANNER_OBJS)
 	@mkdir -p $(BINDIR)
@@ -46,7 +50,11 @@ test_ir: $(BUILDDIR)/test_ir.o $(SCANNER_OBJS) $(PARSER_OBJS) $(IR_OBJS)
 	@mkdir -p $(BINDIR)
 	$(CXX) $(CXXFLAGS) -o $(BINDIR)/$@ $^
 
-test_codegen: $(BUILDDIR)/test_codegen.o $(ALL_OBJS)
+test_codegen: $(BUILDDIR)/test_codegen.o $(SCANNER_OBJS) $(PARSER_OBJS) $(IR_OBJS) $(CODEGEN_OBJS)
+	@mkdir -p $(BINDIR)
+	$(CXX) $(CXXFLAGS) -o $(BINDIR)/$@ $^
+
+test_optimizer: $(BUILDDIR)/test_optimizer.o $(ALL_OBJS)
 	@mkdir -p $(BINDIR)
 	$(CXX) $(CXXFLAGS) -o $(BINDIR)/$@ $^
 
@@ -70,7 +78,12 @@ $(BUILDDIR)/test_codegen.o: tests/test_codegen.cpp
 	@mkdir -p $(BUILDDIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(BUILDDIR)/test_optimizer.o: tests/test_optimizer.cpp
+	@mkdir -p $(BUILDDIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 clean:
-	rm -rf $(BUILDDIR) $(BINDIR) compiler parser scanner ir codegen test_scanner test_parser test_ir test_codegen *.exe *.s
+	rm -rf $(BUILDDIR) $(BINDIR) compiler parser scanner ir codegen optimizer \
+	       test_scanner test_parser test_ir test_codegen test_optimizer *.exe *.s demo_unopt demo_opt
 
 .PHONY: all clean
