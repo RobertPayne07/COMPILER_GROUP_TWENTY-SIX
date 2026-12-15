@@ -59,18 +59,18 @@ COMPILER_GROUP_ONE/
 
 ### Phase 1: Scanner (Lexer)
 
-| Index Number | Member Name | Branch | Assigned Component | Key Files |
+| Index Number(Github Username) | Member Name | Branch | Assigned Component | Key Files |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS/CSC/23/0302** | Payne Vincent Robert *(Repo Admin)* | `phase1/0302-cli-build` | CLI Driver & Build System | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
-| **PS/CSC/23/0291** | Ernest Amoako Agyemang | `phase1/0291-token-model` | Token Types & Serialization | `include/Token.h`, `src/Token.cpp` |
-| **PS/CSC/23/0292** | Yassin Alhassan | `phase1/0292-source-buffer` | File I/O & Coordinate Tracker | `include/SourceBuffer.h`, `src/SourceBuffer.cpp` |
-| **PS/CSC/23/0293** | Mohammed Abdul Hamid | `phase1/0293-comment-filter` | Whitespace & Comment Stripper | `include/CommentFilter.h`, `src/CommentFilter.cpp` |
-| **PS/CSC/23/0294** | Jeremiah Adongo Ayinbila | `phase1/0294-identifiers` | Keywords & Identifiers Scanner | `include/IdentifierScanner.h`, `src/IdentifierScanner.cpp` |
-| **PS/CSC/23/0295** | Judah Fiifi Tawiah | `phase1/0295-literals` | Numeric & String/Char Literals | `include/LiteralScanner.h`, `src/LiteralScanner.cpp` |
-| **PS/CSC/23/0297** | Isaac Seyram Benson | `phase1/0297-operators` | Operators & Delimiters | `include/OperatorScanner.h`, `src/OperatorScanner.cpp` |
-| **PS/CSC/23/0299** | Kweku Andoh | `phase1/0299-error-handler` | Lexical Error Diagnostics | `include/ErrorHandler.h`, `src/ErrorHandler.cpp` |
-| **PS/CSC/23/0301** | Student 0301 | `phase1/0301-scanner-core` | Scanner Coordinator Pipeline | `include/Scanner.h`, `src/Scanner.cpp` |
-| **PS/CSC/23/0303** | Jonathan Armah Mensah | `phase1/0303-tests-docs` | Test Suite & Documentation | `tests/test_scanner.cpp`, `examples/sample1.min`, `examples/sample_errors.min`, `README.md` |
+| **PS/CSC/23/0302 (RobertPayne07)** | Payne Vincent Robert *(Repo Admin)* | `phase1/0302-cli-build` | CLI Driver & Build System | `src/main.cpp`, `CMakeLists.txt`, `Makefile`, `build.bat` |
+| **PS/CSC/23/0291 (trapforever)** | Ernest Amoako Agyemang | `phase1/0291-token-model` | Token Types & Serialization | `include/Token.h`, `src/Token.cpp` |
+| **PS/CSC/23/0292 (yassinalhassan-pixel)** | Yassin Alhassan | `phase1/0292-source-buffer` | File I/O & Coordinate Tracker | `include/SourceBuffer.h`, `src/SourceBuffer.cpp` |
+| **PS/CSC/23/0293 (Cypher563k)** | Mohammed Abdul Hamid | `phase1/0293-comment-filter` | Whitespace & Comment Stripper | `include/CommentFilter.h`, `src/CommentFilter.cpp` |
+| **PS/CSC/23/0294 (Jerryadongo)** | Jeremiah Adongo Ayinbila | `phase1/0294-identifiers` | Keywords & Identifiers Scanner | `include/IdentifierScanner.h`, `src/IdentifierScanner.cpp` |
+| **PS/CSC/23/0295 (judahtawiah6-eng)** | Judah Fiifi Tawiah | `phase1/0295-literals` | Numeric & String/Char Literals | `include/LiteralScanner.h`, `src/LiteralScanner.cpp` |
+| **PS/CSC/23/0297 (bensonisaac001)** | Isaac Seyram Benson | `phase1/0297-operators` | Operators & Delimiters | `include/OperatorScanner.h`, `src/OperatorScanner.cpp` |
+| **PS/CSC/23/0299 (kwekuandoh2610-collab)** | Kweku Andoh | `phase1/0299-error-handler` | Lexical Error Diagnostics | `include/ErrorHandler.h`, `src/ErrorHandler.cpp` |
+| **PS/CSC/23/0301 (Abdul-Mujeeb1852)** | Student 0301 | `phase1/0301-scanner-core` | Scanner Coordinator Pipeline | `include/Scanner.h`, `src/Scanner.cpp` |
+| **PS/CSC/23/0303 (CyberGhost500)** | Jonathan Armah Mensah | `phase1/0303-tests-docs` | Test Suite & Documentation | `tests/test_scanner.cpp`, `examples/sample1.min`, `examples/sample_errors.min`, `README.md` |
 
 ---
 
